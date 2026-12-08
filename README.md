@@ -2,6 +2,8 @@
 
 Public repository: https://github.com/WuQiangJP/toeic-learning
 
+Live application: https://en-learning.darkdragon.me
+
 A browser-based TOEIC vocabulary trainer built on Cloudflare Workers and D1. It combines daily check-ins, flash cards, multiple-choice quizzes, spaced repetition, and a focused review queue for missed words.
 
 The application UI is in Chinese for Chinese-speaking learners. This repository's documentation and repository description are in English.
