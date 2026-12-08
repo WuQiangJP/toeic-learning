@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
-"""Generate the complete vocabulary from reviewed TSL drafts and CMUdict.
+"""Generate the complete public vocabulary from reviewed fields, TSL source files, and CMUdict.
 
-No legacy word-list data is read. Drafts must contain exactly the TSL headwords,
-in the official frequency order, with reviewed Chinese meanings and original
-Source data hashes and provenance are in sources/manifest.json. The reviewed
-public fields are stored in sources/reviewed-vocabulary.json; no private data,
-old TFLAT data, or unreviewed drafts are needed to rebuild.
+Required source inputs under `.tmp/tsl-migration/input/`:
+  TSL_12_stats.csv
+  TSL_12_definitions.xlsx
+  TSL_12_lemmatized_for_teaching.csv
+  cmudict.dict
+
+Reviewed public fields: sources/reviewed-vocabulary.json.
+No legacy word-list data is read. The reviewed fields must contain exactly the
+TSL headwords in official frequency order, with reviewed Chinese meanings and
+original English examples. Source hashes and provenance are in
+sources/manifest.json.
 """
 from __future__ import annotations
 

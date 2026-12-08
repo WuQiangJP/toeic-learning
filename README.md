@@ -12,7 +12,7 @@ The vocabulary layer has been migrated to the TSL 1.2 1,250-word list and the pu
 
 ## Features
 
-- **Registration and sign-in** with PBKDF2-SHA256 password hashing and rate-limited failed logins.
+- **Registration and sign-in** use PBKDF2-SHA256 password hashing. Failed sign-ins are rate-limited; registration is not currently rate-limited.
 - **Daily study plan** of 10 new words, progress tracking, and consecutive check-in days.
 - **Flash cards** with pronunciation, concise Chinese meaning, and an original English example.
 - **Meaning quiz** with four choices; a correct answer advances the daily goal.
@@ -43,7 +43,7 @@ Browser
 - One Worker serves both the static application and the API.
 - No third-party CDN, font, analytics, or frontend runtime dependency.
 - Session state is carried in an HMAC-SHA256 signed, HttpOnly cookie; no session table is required.
-- SQL uses bound parameters. D1 schema is in [`schema.sql`](schema.sql).
+- Worker business queries use bound SQL parameters. D1 schema is in [`schema.sql`](schema.sql).
 
 ## Repository layout
 
@@ -55,7 +55,7 @@ words.json             Public 1,250-word TSL-derived vocabulary
 sources/               Attribution, licenses, manifest, reviewed public build input
 tests/                 Vocabulary, source, and pronunciation regression tests
 build.py               Injects public assets into the Worker bundle
-build_vocabulary.py    Rebuilds words.json from the public reviewed input and CMUdict
+build_vocabulary.py    Rebuilds words.json from reviewed public fields, CMUdict, and the TSL source snapshot
 deploy.py              Reference deployment helper; review before use
 ```
 
@@ -72,9 +72,9 @@ node --check dist/worker-bundle.mjs
 python3 -m py_compile build.py build_vocabulary.py deploy.py
 ```
 
-The tests verify the official 1,250-word order, unique entries, required fields, original-example constraints, TSL provenance, legacy-data exclusion, and selected pronunciation regressions. Source files with published SHA-256 checks are downloaded only when absent locally; a changed upstream file fails the source check.
+The test suite verifies the official 1,250-word order, unique entries, required fields, source hashes, legacy-data exclusion, and selected pronunciation regressions. The vocabulary builder additionally checks that every example contains its headword and ends with sentence punctuation. Source files are downloaded when absent and checked against fixed SHA-256 hashes; cached files are hash-checked but not automatically re-fetched, so a fresh checkout is needed to detect upstream changes.
 
-Rebuilding the vocabulary requires CMUdict plus a local source snapshot and is documented in the script header. The reviewed public fields are committed in [`sources/reviewed-vocabulary.json`](sources/reviewed-vocabulary.json); unreviewed drafts are not published.
+Rebuilding the vocabulary requires CMUdict, the TSL source snapshot, and the reviewed public fields. Input locations and expected hashes are documented in the script header and [`sources/manifest.json`](sources/manifest.json). The reviewed public fields are committed in [`sources/reviewed-vocabulary.json`](sources/reviewed-vocabulary.json); unreviewed drafts are not published.
 
 ## Deployment and credentials
 
