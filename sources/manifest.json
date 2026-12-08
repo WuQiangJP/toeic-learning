@@ -1,0 +1,89 @@
+{
+  "name": "TOEIC Service List (TSL) 1.2 derived learning vocabulary",
+  "version": 1,
+  "count": 1250,
+  "official_headwords_sha256": "85c6abbb70bc1007e360bb9b948e01859466048fe4521aaf10d7870c1343d8f4",
+  "selection": "All 1250 official TSL 1.2 headwords, in official frequency order; no TFLAT data.",
+  "tsl": {
+    "url": "https://www.newgeneralservicelist.com/toeic-service-list",
+    "files": {
+      "TSL_12_stats.csv": "https://www.newgeneralservicelist.com/s/TSL_12_stats.csv",
+      "TSL_12_definitions.xlsx": "https://www.newgeneralservicelist.com/s/TSL_12_definitions.xlsx",
+      "TSL_12_lemmatized_for_teaching.csv": "https://www.newgeneralservicelist.com/s/TSL_12_lemmatized_for_teaching.csv"
+    },
+    "license": "CC BY-SA 4.0"
+  },
+  "references": {
+    "ecdict": {
+      "url": "https://raw.githubusercontent.com/skywind3000/ECDICT/master/ecdict.csv",
+      "license": "MIT",
+      "role": "Chinese meaning candidate only; meanings reviewed per entry"
+    },
+    "wordnet": {
+      "url": "https://raw.githubusercontent.com/nltk/nltk_data/gh-pages/packages/corpora/wordnet.zip",
+      "license": "Princeton WordNet license",
+      "role": "Sense disambiguation reference only; no examples copied"
+    }
+  },
+  "pronunciation": {
+    "url": "https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict",
+    "license": "BSD-2-Clause",
+    "method": "CMU phones to IPA; AH/ER unstressed reduced; no global STRUT substitution",
+    "sense_overrides": [
+      "accent",
+      "address",
+      "alternate",
+      "approximate",
+      "attendee",
+      "baseball",
+      "buffet",
+      "businessperson",
+      "by-law",
+      "conduct",
+      "coordinate",
+      "coworker",
+      "distractor",
+      "downtown",
+      "duplicate",
+      "duration",
+      "e-book",
+      "escort",
+      "fundraise",
+      "housekeep",
+      "ice cream",
+      "impact",
+      "insert",
+      "lightweight",
+      "nationwide",
+      "nominate",
+      "overcharge",
+      "overdue",
+      "overhead",
+      "overlook",
+      "overnight",
+      "overpay",
+      "oversee",
+      "permit",
+      "present",
+      "project",
+      "record",
+      "refund",
+      "relocation",
+      "repairperson",
+      "résumé",
+      "sightsee",
+      "subject",
+      "trainee",
+      "upgrade",
+      "vend"
+    ]
+  },
+  "examples": "Original sentences written for this project and reviewed during vocabulary migration; review notes and drafts are not part of the public repository. Not presented as ETS or corpus quotations.",
+  "source_sha256": {
+    "TSL_12_stats.csv": "2259df25a1077b04067ef0c0e9e4c98b46c91e4d539741dfaceba88651ff486d",
+    "TSL_12_definitions.xlsx": "c218acb24db0734498a4e175205c96ebb4981bd30542029868d37b3c0a772e74",
+    "TSL_12_lemmatized_for_teaching.csv": "aca322f1e8b55c9c85e8b9f04ea384a2fcb069019e6e77fff3eb141ee2b67929",
+    "cmudict.dict": "81917843c7f44ce2b094ac63873c2c7a4cf802040792c455ba3ca406891c3d22"
+  },
+  "reviewed_public_fields_sha256": "d754d868adb7f524291028f1cc737bd2d2812c372faaa429579867da62ac2805"
+}

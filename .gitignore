@@ -1,0 +1,21 @@
+# Generated Worker bundle
+dist/
+
+# Python bytecode and local virtual environments
+__pycache__/
+*.pyc
+ipaenv/
+
+# Local task files, source snapshots, and review drafts
+.tmp/
+
+# Local credentials and environment files
+.env
+.env.*
+secrets/
+*.sql.bak
+backup.sql
+
+# Internal project records kept outside the public repository
+AGENTS.md
+ROADMAP.md

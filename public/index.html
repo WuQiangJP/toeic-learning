@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>托业单词打卡</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%230f766e'/%3E%3Ctext x='16' y='22' font-size='15' font-family='sans-serif' font-weight='bold' text-anchor='middle' fill='%23fffdf8'%3ET%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- 登录 / 注册 -->
+  <section id="screen-login" class="screen active">
+    <div class="brand">
+      <div class="brand-mark">TOEIC</div>
+      <h1>托业单词打卡</h1>
+      <p class="sub" id="brand-sub">1,250 个托业高频词 · 每天 10 个 · 间隔复习</p>
+    </div>
+
+    <form id="form-login" class="card" autocomplete="on">
+      <label class="field">
+        <span>邮箱</span>
+        <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input name="password" type="password" autocomplete="current-password" required placeholder="至少 6 位">
+      </label>
+      <button type="submit" class="btn primary block">登录</button>
+      <p class="switch">还没有账号？<a href="#" id="to-register">注册一个</a></p>
+      <p class="error hidden" id="login-error"></p>
+    </form>
+
+    <form id="form-register" class="card hidden">
+      <label class="field">
+        <span>昵称（可选）</span>
+        <input name="name" type="text" maxlength="30" placeholder="怎么称呼你">
+      </label>
+      <label class="field">
+        <span>邮箱</span>
+        <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label class="field">
+        <span>密码</span>
+        <input name="password" type="password" autocomplete="new-password" required placeholder="至少 6 位">
+      </label>
+      <label class="field">
+        <span>确认密码</span>
+        <input name="password2" type="password" autocomplete="new-password" required placeholder="再输一次">
+      </label>
+      <button type="submit" class="btn primary block">注册并开始</button>
+      <p class="switch">已有账号？<a href="#" id="to-login">登录</a></p>
+      <p class="error hidden" id="register-error"></p>
+    </form>
+  </section>
+
+  <!-- 首页 -->
+  <section id="screen-home" class="screen">
+    <header class="topbar">
+      <div class="logo">托业单词</div>
+      <div class="streak" id="streak" title="连续打卡天数">🔥 <b id="streak-num">0</b> 天</div>
+      <button class="ghost" id="btn-logout">退出</button>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="hero-date" id="hero-date"></div>
+        <div class="hero-title" id="hero-title">今日已学 0 / 10</div>
+        <div class="bar hero-bar"><div id="hero-fill" class="fill"></div></div>
+        <div class="hero-sub" id="hero-sub">连续打卡 0 天</div>
+      </div>
+
+      <button class="btn primary block big" id="btn-study">开始学习</button>
+
+      <div class="row">
+        <button class="btn soft block" id="btn-review">复习 <span class="badge" id="badge-review">0</span></button>
+        <button class="btn soft block" id="btn-drill">巩固 <span class="badge" id="badge-drill">0</span></button>
+      </div>
+
+      <div class="card stats">
+        <div><b id="st-learned">0</b><span>已掌握</span></div>
+        <div><b id="st-total">1250</b><span>词库总数</span></div>
+        <div><b id="st-remain">1250</b><span>未学</span></div>
+        <div><b id="st-due">0</b><span>今日待复习</span></div>
+      </div>
+
+      <p class="footnote">选词与排序：TSL 1.2（CC BY-SA 4.0）；音标参考美国 CMUdict（BSD-2-Clause）；中文释义经审校，英文例句为本项目原创。非 ETS 官方词表。</p>
+    </main>
+  </section>
+
+  <!-- 学习 -->
+  <section id="screen-study" class="screen">
+    <header class="topbar study-top">
+      <button class="ghost" id="btn-exit">← 返回</button>
+      <div class="queue-info" id="queue-info"></div>
+    </header>
+
+    <main class="study-main">
+      <div class="bar study-bar"><div id="study-fill" class="fill"></div></div>
+
+      <div class="flash-wrap">
+        <div class="card flash" id="flash" role="button" tabindex="0" aria-label="点击翻转卡片">
+          <div class="flash-front" id="flash-front">
+            <div class="tag" id="word-tag">新词</div>
+            <div class="word" id="flash-word"></div>
+            <div class="phonetic" id="flash-phonetic"></div>
+            <div class="hint">点击卡片查看释义 →</div>
+          </div>
+          <div class="flash-back hidden" id="flash-back">
+            <div class="meaning" id="flash-meaning"></div>
+            <div class="example" id="flash-example"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions" id="actions">
+        <button class="btn soft block" id="btn-unknown">不认识</button>
+        <button class="btn primary block" id="btn-known">认识 → 测一测</button>
+      </div>
+
+      <div class="card quiz hidden" id="quiz">
+        <div class="qword" id="quiz-word"></div>
+        <div class="qphonetic" id="quiz-phonetic"></div>
+        <div class="qoptions" id="qoptions"></div>
+      </div>
+    </main>
+  </section>
+
+  <!-- 完成 -->
+  <section id="screen-done" class="screen">
+    <div class="card done">
+      <div class="done-emoji" id="done-emoji">🎉</div>
+      <h2 id="done-title">本轮完成</h2>
+      <p id="done-sub"></p>
+      <div class="done-stats" id="done-stats"></div>
+      <button class="btn primary block" id="btn-home">回到首页</button>
+    </div>
+  </section>
+
+</div>
+<script src="/app.js"></script>
+</body>
+</html>
